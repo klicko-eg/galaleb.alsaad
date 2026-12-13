@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ساعة رقمية</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #101827; color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    .clock {
+      text-align: center; padding: 36px 28px;
+      border: 1px solid #334155; border-radius: 24px;
+      background: #1e293b; box-shadow: 0 18px 50px #0005;
+    }
+    #time {
+      direction: ltr; font-size: clamp(3rem, 12vw, 6rem);
+      font-weight: 700; letter-spacing: 4px; font-variant-numeric: tabular-nums;
+    }
+    .labels {
+      display: flex; justify-content: center; gap: clamp(18px, 6vw, 48px);
+      margin-top: 12px; color: #cbd5e1; font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="clock" aria-label="ساعة رقمية">
+    <div id="time">00:00:00</div>
+    <div class="labels">
+      <span>ساعات</span><span>دقائق</span><span>ثوانٍ</span>
+    </div>
+  </main>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const time = [now.getHours(), now.getMinutes(), now.getSeconds()]
+        .map(value => String(value).padStart(2, "0"))
+        .join(":");
+      document.getElementById("time").textContent = time;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
